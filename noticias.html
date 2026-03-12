@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Cadastro de Notícias - UEPA">
+    <title>Cadastro de Notícias - UEPA</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <img src="images/logo.png" alt="Logo UEPA" class="logo-image">
+                <div class="logo-text">
+                    <h1>UEPA</h1>
+                    <p>Universidade do Estado do Pará</p>
+                </div>
+            </div>
+            <nav class="nav">
+                <ul>
+                    <li><a href="admin.html">Dashboard</a></li>
+                    <li><a href="eventos.html">Criar Evento</a></li>
+                    <li><a href="noticias.html" class="active">Criar Notícia</a></li>
+                    <li><a href="lista-eventos.html">Lista Eventos</a></li>
+                    <li><a href="lista-noticias.html">Lista Notícias</a></li>
+                    <li><a href="inscritos.html">Inscritos</a></li>
+                    <li><button class="btn-logout" id="btnLogoutNav" style="background: none; border: none; color: var(--cor-text); cursor: pointer; font-weight: 500;">Sair</button></li>
+                </ul>
+            </nav>
+            <button class="menu-toggle" aria-label="Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <section id="noticias" class="inscricao" style="padding-top: 120px;"> 
+        <div class="container">
+            <h2 class="section-title" id="titulo-pagina">Cadastro de Notícias</h2>
+            <div class="inscricao-content">
+                <div class="inscricao-info">
+                    <h3>Publicar uma Nova Notícia</h3>
+                    <p>Preencha os dados abaixo para cadastrar uma nova notícia da universidade.</p>
+                    <div class="valores">
+                        <div class="valor-item">
+                            <span class="valor-categoria">Notícias Acadêmicas</span>
+                            <span class="valor-preco">Pesquisas, Conquistas</span>
+                        </div>
+                        <div class="valor-item">
+                            <span class="valor-categoria">Notícias Institucionais</span>
+                            <span class="valor-preco">Comunicados, Editais</span>
+                        </div>
+                        <div class="valor-item">
+                            <span class="valor-categoria">Notícias de Eventos</span>
+                            <span class="valor-preco">Coberturas, Resultados</span>
+                        </div>
+                    </div>
+                    <p style="margin-top: 1rem; font-size: 0.9rem; color: var(--cor-text-light);">
+                        <strong>Importante:</strong> Todos os campos marcados com * são obrigatórios. Após o cadastro, a notícia ficará disponível para visualização na lista de notícias.
+                    </p>
+                </div>
+                <form class="inscricao-form" id="formNoticia">
+                    <div class="form-group">
+                        <label for="titulo-noticia">Título da Notícia *</label>
+                        <input type="text" id="titulo-noticia" name="titulo-noticia" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="subtitulo-noticia">Subtítulo</label>
+                        <input type="text" id="subtitulo-noticia" name="subtitulo-noticia" placeholder="Breve descrição ou chamada">
+                    </div>
+                    <div class="form-group">
+                        <label for="conteudo-noticia">Conteúdo *</label>
+                        <textarea id="conteudo-noticia" name="conteudo-noticia" rows="8" required placeholder="Escreva o conteúdo completo da notícia"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="categoria-noticia">Categoria *</label>
+                        <select id="categoria-noticia" name="categoria-noticia" required>
+                            <option value="">Selecione...</option>
+                            <option value="academica">Acadêmica</option>
+                            <option value="institucional">Institucional</option>
+                            <option value="evento">Evento</option>
+                            <option value="pesquisa">Pesquisa</option>
+                            <option value="extensao">Extensão</option>
+                            <option value="outra">Outra</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="autor-noticia">Autor *</label>
+                        <input type="text" id="autor-noticia" name="autor-noticia" required placeholder="Nome do autor ou setor responsável">
+                    </div>
+                    <div class="form-group">
+                        <label for="data-publicacao">Data de Publicação *</label>
+                        <input type="date" id="data-publicacao" name="data-publicacao" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="tags-noticia">Tags (separadas por vírgula)</label>
+                        <input type="text" id="tags-noticia" name="tags-noticia" placeholder="Ex: pesquisa, graduação, extensão">
+                    </div>
+                    <div class="form-group">
+                        <label for="link-noticia">Link Relacionado (opcional)</label>
+                        <input type="url" id="link-noticia" name="link-noticia" placeholder="https://...">
+                    </div>
+                    <button type="submit" class="btn btn-primary" id="btn-submit-noticia">Publicar Notícia</button>
+                    <input type="hidden" id="noticia-id" name="noticia-id">
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>UEPA</h3>
+                    <p>Universidade do Estado do Pará</p>
+                    <p>Promovendo conhecimento e transformação social</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Links Rápidos</h4>
+                    <ul>
+                        <li><a href="index.html#sobre">Sobre o Evento</a></li>
+                        <li><a href="inscricao.html">Inscrição</a></li>
+                        <li><a href="eventos.html">Cadastro de Eventos</a></li>
+                        <li><a href="noticias.html">Cadastro de Notícias</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contato</h4>
+                    <p>natal.solidario@uepa.br</p>
+                    <p>(91) 3210-0000</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Universidade do Estado do Pará - UEPA. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
+

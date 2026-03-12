@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Cadastro de Eventos - UEPA">
+    <title>Cadastro de Eventos - UEPA</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <img src="images/logo.png" alt="Logo UEPA" class="logo-image">
+                <div class="logo-text">
+                    <h1>UEPA</h1>
+                    <p>Universidade do Estado do Pará</p>
+                </div>
+            </div>
+            <nav class="nav">
+                <ul>
+                    <li><a href="admin.html">Dashboard</a></li>
+                    <li><a href="eventos.html" class="active">Criar Evento</a></li>
+                    <li><a href="noticias.html">Criar Notícia</a></li>
+                    <li><a href="lista-eventos.html">Lista Eventos</a></li>
+                    <li><a href="lista-noticias.html">Lista Notícias</a></li>
+                    <li><a href="inscritos.html">Inscritos</a></li>
+                    <li><button class="btn-logout" id="btnLogoutNav" style="background: none; border: none; color: var(--cor-text); cursor: pointer; font-weight: 500;">Sair</button></li>
+                </ul>
+            </nav>
+            <button class="menu-toggle" aria-label="Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <section id="eventos" class="inscricao" style="padding-top: 120px;"> 
+        <div class="container">
+            <h2 class="section-title" id="titulo-pagina">Cadastro de Eventos</h2>
+            <div class="inscricao-content">
+                <div class="inscricao-info">
+                    <h3>Registre um Novo Evento</h3>
+                    <p>Preencha os dados abaixo para cadastrar um novo evento na universidade.</p>
+                    <div class="valores">
+                        <div class="valor-item">
+                            <span class="valor-categoria">Eventos Acadêmicos</span>
+                            <span class="valor-preco">Palestras, Seminários</span>
+                        </div>
+                        <div class="valor-item">
+                            <span class="valor-categoria">Eventos Culturais</span>
+                            <span class="valor-preco">Apresentações, Shows</span>
+                        </div>
+                        <div class="valor-item">
+                            <span class="valor-categoria">Eventos Esportivos</span>
+                            <span class="valor-preco">Competições, Torneios</span>
+                        </div>
+                    </div>
+                    <p style="margin-top: 1rem; font-size: 0.9rem; color: var(--cor-text-light);">
+                        <strong>Importante:</strong> Todos os campos marcados com * são obrigatórios. Após o cadastro, o evento ficará disponível para visualização na lista de eventos.
+                    </p>
+                </div>
+                <form class="inscricao-form" id="formEvento">
+                    <div class="form-group">
+                        <label for="titulo">Título do Evento *</label>
+                        <input type="text" id="titulo" name="titulo" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="descricao">Descrição *</label>
+                        <textarea id="descricao" name="descricao" rows="4" required placeholder="Descreva o evento, objetivos, público-alvo, etc."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="data-inicio">Data de Início *</label>
+                        <input type="date" id="data-inicio" name="data-inicio" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="data-fim">Data de Término *</label>
+                        <input type="date" id="data-fim" name="data-fim" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="hora-inicio">Hora de Início *</label>
+                        <input type="time" id="hora-inicio" name="hora-inicio" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="local">Local *</label>
+                        <input type="text" id="local" name="local" required placeholder="Ex: Auditório Central, Campus I">
+                    </div>
+                    <div class="form-group">
+                        <label for="categoria-evento">Categoria *</label>
+                        <select id="categoria-evento" name="categoria-evento" required>
+                            <option value="">Selecione...</option>
+                            <option value="academico">Acadêmico</option>
+                            <option value="cultural">Cultural</option>
+                            <option value="esportivo">Esportivo</option>
+                            <option value="social">Social</option>
+                            <option value="outro">Outro</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="responsavel">Responsável *</label>
+                        <input type="text" id="responsavel" name="responsavel" required placeholder="Nome do responsável pelo evento">
+                    </div>
+                    <div class="form-group">
+                        <label for="contato-evento">Contato (E-mail ou Telefone) *</label>
+                        <input type="text" id="contato-evento" name="contato-evento" required placeholder="email@uepa.br ou (91) 3210-0000">
+                    </div>
+                    <div class="form-group">
+                        <label for="observacoes-evento">Observações Adicionais</label>
+                        <textarea id="observacoes-evento" name="observacoes-evento" rows="3" placeholder="Informações complementares sobre o evento"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" id="btn-submit-evento">Cadastrar Evento</button>
+                    <input type="hidden" id="evento-id" name="evento-id">
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>UEPA</h3>
+                    <p>Universidade do Estado do Pará</p>
+                    <p>Promovendo conhecimento e transformação social</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Links Rápidos</h4>
+                    <ul>
+                        <li><a href="index.html#sobre">Sobre o Evento</a></li>
+                        <li><a href="inscricao.html">Inscrição</a></li>
+                        <li><a href="eventos.html">Cadastro de Eventos</a></li>
+                        <li><a href="noticias.html">Cadastro de Notícias</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contato</h4>
+                    <p>natal.solidario@uepa.br</p>
+                    <p>(91) 3210-0000</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Universidade do Estado do Pará - UEPA. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
+

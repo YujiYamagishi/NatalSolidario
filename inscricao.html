@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Inscrição - Natal Solidário 2025 - UEPA">
+    <title>Inscrição - Natal Solidário 2025</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <img src="images/logo.png" alt="Logo UEPA" class="logo-image">
+                <div class="logo-text">
+                    <h1>UEPA</h1>
+                    <p>Universidade do Estado do Pará</p>
+                </div>
+            </div>
+            <nav class="nav">
+                <ul>
+                    <li><a href="index.html#home">Início</a></li>
+                    <li><a href="index.html#sobre">Sobre</a></li>
+                    <li><a href="index.html#programacao">Programação</a></li>
+                    <li><a href="index.html#palestrantes">Palestrantes</a></li>
+                    <li><a href="#inscricao" class="active">Inscrição</a></li>
+                    <li><a href="ver-eventos.html">Eventos</a></li>
+                    <li><a href="ver-noticias.html">Notícias</a></li>
+                    <li><a href="index.html#contato">Contato</a></li>
+                </ul>
+            </nav>
+            <button class="menu-toggle" aria-label="Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <section id="inscricao" class="inscricao" style="padding-top: 120px;"> 
+        <div class="container">
+            <h2 class="section-title" id="titulo-pagina-inscricao">Inscrição</h2>
+            <div class="inscricao-content">
+                <div class="inscricao-info">
+                    <h3>Participe do Natal Solidário 2025</h3>
+                    <p>As inscrições como voluntário estão abertas até 15 de Dezembro de 2025</p>
+                    <div class="valores">
+                        <div class="valor-item">
+                            <span class="valor-categoria">Alimentos não perecíveis</span>
+                            <span class="valor-preco">Doação</span>
+                        </div>
+                        <div class="valor-item">
+                            <span class="valor-categoria">Brinquedos e Roupas</span>
+                            <span class="valor-preco">Doação</span>
+                        </div>
+                        <div class="valor-item">
+                            <span class="valor-categoria">Voluntariado</span>
+                            <span class="valor-preco">Gratuito</span>
+                        </div>
+                    </div>
+                    <p style="margin-top: 1rem; font-size: 0.9rem; color: var(--cor-text-light);">
+                        <strong>Importante:</strong> Este é um evento totalmente gratuito e solidário. Sua participação pode ser como voluntário ou através de doações de itens. Toda ajuda é bem-vinda!
+                    </p>
+                </div>
+                <form class="inscricao-form" id="formInscricao">
+                    <div class="form-group">
+                        <label for="nome">Nome Completo *</label>
+                        <input type="text" id="nome" name="nome" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">E-mail *</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="telefone">Telefone *</label>
+                        <input type="tel" id="telefone" name="telefone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="categoria">Como deseja participar? *</label>
+                        <select id="categoria" name="categoria" required>
+                            <option value="">Selecione...</option>
+                            <option value="voluntario">Voluntário</option>
+                            <option value="doador">Doador</option>
+                            <option value="ambos">Voluntário e Doador</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="instituicao">Instituição/UEPA</label>
+                        <input type="text" id="instituicao" name="instituicao" placeholder="Curso, setor ou área">
+                    </div>
+                    <div class="form-group">
+                        <label for="observacoes">O que você pode doar ou como deseja ajudar?</label>
+                        <textarea id="observacoes" name="observacoes" rows="4" placeholder="Ex: Alimentos, brinquedos, roupas, tempo para atividades, etc."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" id="btn-submit-inscricao">Inscrever-se</button>
+                    <input type="hidden" id="inscricao-id" name="inscricao-id">
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>UEPA</h3>
+                    <p>Universidade do Estado do Pará</p>
+                    <p>Promovendo conhecimento e transformação social</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Links Rápidos</h4>
+                    <ul>
+                        <li><a href="index.html#sobre">Sobre o Evento</a></li>
+                        <li><a href="index.html#programacao">Programação</a></li>
+                        <li><a href="index.html#palestrantes">Palestrantes</a></li>
+                        <li><a href="#inscricao">Inscrição</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contato</h4>
+                    <p>natal.solidario@uepa.br</p>
+                    <p>(91) 3210-0000</p>
+                    <p style="margin-top: 1rem;"><a href="login.html" style="color: rgba(255, 255, 255, 0.8); text-decoration: none; font-weight: 600;">🔐 Área Administrativa</a></p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Universidade do Estado do Pará - UEPA. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

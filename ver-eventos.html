@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eventos - UEPA</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .eventos-container {
+            padding: 120px 20px 60px;
+            min-height: 80vh;
+        }
+        .eventos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        .evento-card {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            overflow: hidden;
+            transition: var(--transition);
+        }
+        .evento-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+        .evento-header {
+            background: linear-gradient(135deg, var(--cor-primary) 0%, var(--cor-secondary) 100%);
+            color: white;
+            padding: 1.5rem;
+        }
+        .evento-header h3 {
+            color: white;
+            margin-bottom: 0.5rem;
+        }
+        .evento-body {
+            padding: 1.5rem;
+        }
+        .evento-info {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+            color: var(--cor-text-light);
+            font-size: 0.9rem;
+        }
+        .evento-info strong {
+            color: var(--cor-primary);
+            margin-right: 0.5rem;
+            min-width: 100px;
+        }
+        .evento-descricao {
+            color: var(--cor-text);
+            line-height: 1.6;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid #eee;
+        }
+        .categoria-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-top: 0.5rem;
+        }
+        .categoria-academico { background-color: #e3f2fd; color: #1976d2; }
+        .categoria-cultural { background-color: #f3e5f5; color: #7b1fa2; }
+        .categoria-esportivo { background-color: #e8f5e9; color: #388e3c; }
+        .categoria-social { background-color: #fff3e0; color: #f57c00; }
+        .categoria-outro { background-color: #fafafa; color: #616161; }
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--cor-text-light);
+        }
+        .empty-state-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+        .empty-state h3 {
+            color: var(--cor-primary);
+            margin-bottom: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <img src="images/logo.png" alt="Logo UEPA" class="logo-image">
+                <div class="logo-text">
+                    <h1>UEPA</h1>
+                    <p>Universidade do Estado do Pará</p>
+                </div>
+            </div>
+            <nav class="nav">
+                <ul>
+                    <li><a href="index.html#home">Início</a></li>
+                    <li><a href="inscricao.html">Inscrição</a></li>
+                    <li><a href="ver-eventos.html" class="active">Eventos</a></li>
+                    <li><a href="ver-noticias.html">Notícias</a></li>
+                    <li><a href="index.html#contato">Contato</a></li>
+                </ul>
+            </nav>
+            <button class="menu-toggle" aria-label="Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <section class="eventos-container container">
+        <h2 class="section-title">Eventos da UEPA</h2>
+        <div id="eventosGrid" class="eventos-grid">
+            <div class="empty-state">
+                <div class="empty-state-icon">📅</div>
+                <h3>Nenhum evento disponível</h3>
+                <p>Não há eventos cadastrados no momento. Verifique novamente em breve.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>UEPA</h3>
+                    <p>Universidade do Estado do Pará</p>
+                    <p>Promovendo conhecimento e transformação social</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Links Rápidos</h4>
+                    <ul>
+                        <li><a href="index.html#sobre">Sobre o Evento</a></li>
+                        <li><a href="inscricao.html">Inscrição</a></li>
+                        <li><a href="ver-eventos.html">Eventos</a></li>
+                        <li><a href="ver-noticias.html">Notícias</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contato</h4>
+                    <p>natal.solidario@uepa.br</p>
+                    <p>(91) 3210-0000</p>
+                    <p style="margin-top: 1rem;"><a href="login.html" style="color: rgba(255, 255, 255, 0.8); text-decoration: none; font-weight: 600;">🔐 Área Administrativa</a></p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Universidade do Estado do Pará - UEPA. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
+

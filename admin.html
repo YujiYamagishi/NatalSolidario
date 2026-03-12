@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Administrativo - UEPA</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .admin-container {
+            padding: 120px 20px 60px;
+            min-height: 100vh;
+            background-color: var(--cor-light);
+        }
+        .admin-header {
+            background: linear-gradient(135deg, var(--cor-primary) 0%, var(--cor-secondary) 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .admin-header h1 {
+            color: white;
+            margin-bottom: 0.5rem;
+        }
+        .admin-header p {
+            color: rgba(255, 255, 255, 0.9);
+            margin: 0;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: var(--transition);
+        }
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+        .stat-card h3 {
+            color: var(--cor-text-light);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .stat-card .stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--cor-primary);
+            margin-bottom: 0.5rem;
+        }
+        .stat-card .stat-label {
+            color: var(--cor-text-light);
+            font-size: 0.9rem;
+        }
+        .actions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .action-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: var(--transition);
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+        .action-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+            border-color: var(--cor-primary);
+        }
+        .action-card-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        .action-card h3 {
+            color: var(--cor-primary);
+            margin-bottom: 0.5rem;
+        }
+        .action-card p {
+            color: var(--cor-text-light);
+            font-size: 0.9rem;
+            margin: 0;
+        }
+        .recent-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+        .recent-section h2 {
+            color: var(--cor-primary);
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+        .recent-item {
+            padding: 1rem;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .recent-item:last-child {
+            border-bottom: none;
+        }
+        .recent-item-info h4 {
+            color: var(--cor-primary);
+            margin-bottom: 0.25rem;
+        }
+        .recent-item-info p {
+            color: var(--cor-text-light);
+            font-size: 0.85rem;
+            margin: 0;
+        }
+        .btn-logout {
+            background-color: #dc3545;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        .btn-logout:hover {
+            background-color: #c82333;
+        }
+        .admin-header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <img src="images/logo.png" alt="Logo UEPA" class="logo-image">
+                <div class="logo-text">
+                    <h1>UEPA</h1>
+                    <p>ADMIN</p>
+                </div>
+            </div>
+            <nav class="nav">
+                <ul>
+                    <li><a href="admin.html" class="active">Dashboard</a></li>
+                    <li><a href="eventos.html">Criar Evento</a></li>
+                    <li><a href="noticias.html">Criar Notícia</a></li>
+                    <li><a href="lista-eventos.html">Lista Eventos</a></li>
+                    <li><a href="lista-noticias.html">Lista Notícias</a></li>
+                    <li><a href="inscritos.html">Inscritos</a></li>
+                    <li><button class="btn-logout" id="btnLogout">Sair</button></li>
+                </ul>
+            </nav>
+            <button class="menu-toggle" aria-label="Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <section class="admin-container container">
+        <div class="admin-header">
+            <div class="admin-header-top">
+                <div>
+                    <h1>Painel Administrativo</h1>
+                    <p>Bem-vindo, Administrador</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3>Total de Inscritos</h3>
+                <div class="stat-value" id="statInscritos">0</div>
+                <div class="stat-label">Participantes cadastrados</div>
+            </div>
+            <div class="stat-card">
+                <h3>Total de Eventos</h3>
+                <div class="stat-value" id="statEventos">0</div>
+                <div class="stat-label">Eventos cadastrados</div>
+            </div>
+            <div class="stat-card">
+                <h3>Total de Notícias</h3>
+                <div class="stat-value" id="statNoticias">0</div>
+                <div class="stat-label">Notícias publicadas</div>
+            </div>
+        </div>
+
+        <div class="actions-grid">
+            <a href="eventos.html" class="action-card" style="text-decoration: none; color: inherit;">
+                <div class="action-card-icon">📅</div>
+                <h3>Criar Evento</h3>
+                <p>Cadastre um novo evento na universidade</p>
+            </a>
+            <a href="noticias.html" class="action-card" style="text-decoration: none; color: inherit;">
+                <div class="action-card-icon">📰</div>
+                <h3>Criar Notícia</h3>
+                <p>Publique uma nova notícia</p>
+            </a>
+            <a href="lista-eventos.html" class="action-card" style="text-decoration: none; color: inherit;">
+                <div class="action-card-icon">📋</div>
+                <h3>Gerenciar Eventos</h3>
+                <p>Visualize e gerencie todos os eventos</p>
+            </a>
+            <a href="lista-noticias.html" class="action-card" style="text-decoration: none; color: inherit;">
+                <div class="action-card-icon">📑</div>
+                <h3>Gerenciar Notícias</h3>
+                <p>Visualize e gerencie todas as notícias</p>
+            </a>
+            <a href="inscritos.html" class="action-card" style="text-decoration: none; color: inherit;">
+                <div class="action-card-icon">👥</div>
+                <h3>Ver Inscritos</h3>
+                <p>Visualize todos os participantes inscritos</p>
+            </a>
+            <a href="index.html" class="action-card" style="text-decoration: none; color: inherit;">
+                <div class="action-card-icon">🌐</div>
+                <h3>Ver Site</h3>
+                <p>Visualize o site público</p>
+            </a>
+        </div>
+
+        <div class="recent-section">
+            <h2>Eventos Recentes</h2>
+            <div id="recentEventos">
+                <p style="color: var(--cor-text-light);">Carregando...</p>
+            </div>
+        </div>
+
+        <div class="recent-section">
+            <h2>Notícias Recentes</h2>
+            <div id="recentNoticias">
+                <p style="color: var(--cor-text-light);">Carregando...</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2025 UEPA - Painel Administrativo</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
+
